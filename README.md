@@ -183,6 +183,8 @@ UNION SELECT 'Orders',    COUNT(*) FROM tbl_order;
 | Duplicate ID errors | Verify `auto_increment_increment = 4` and offsets are unique per node |
 | Replication breaks mid-ring | Check that the offline node's Tailscale IP is reachable before restarting replica |
 
+## Project Explanation Link
+https://drive.google.com/drive/folders/1mrPkLaZL8GSNgXpjEpwOxOnDAOnlBpHt
 
 ## Team
 | Name | Role |
