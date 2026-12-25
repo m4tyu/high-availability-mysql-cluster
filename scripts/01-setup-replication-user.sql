@@ -3,11 +3,11 @@
 -- use ALTER USER instead of CREATE USER.
 
 -- Nodes 1, 2, 3 (first-time setup):
-CREATE USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY 'repl_pass';
+CREATE USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY '<REPL_PASSWORD>';
 GRANT REPLICATION SLAVE ON *.* TO 'repl_user'@'%';
 FLUSH PRIVILEGES;
 
 -- Node 4 / any node that already has the user:
--- ALTER USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY 'repl_pass';
+-- ALTER USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY '<REPL_PASSWORD>';
 -- GRANT REPLICATION SLAVE ON *.* TO 'repl_user'@'%';
 -- FLUSH PRIVILEGES;

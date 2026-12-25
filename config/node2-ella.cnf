@@ -1,4 +1,4 @@
-# Node 2 — Ella (100.113.126.37)
+# Node 2 — Ella (<NODE_2_TAILSCALE_IP>)
 # /etc/mysql/mysql.conf.d/mysqld.cnf
 
 [mysqld]
@@ -17,4 +17,4 @@ auto_increment_increment = 4
 auto_increment_offset    = 2
 
 # Replication source: Matt (Node 1)
-# SOURCE_HOST = 100.65.253.91
+# SOURCE_HOST = <NODE_1_TAILSCALE_IP>

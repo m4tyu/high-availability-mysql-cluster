@@ -8,16 +8,16 @@ A 4-node **Circular Master-Master MySQL replication** setup using **Tailscale VP
 
 ```
   Matt (Node 1)
-  100.65.253.91
+  <NODE_1_TAILSCALE_IP>
        ↓  ↑
   Ella (Node 2)       Circular ring — every node
-  100.113.126.37      is both a Master and a Replica
+  <NODE_2_TAILSCALE_IP>      is both a Master and a Replica
        ↓  ↑
   Migol (Node 3)
-  100.87.253.15
+  <NODE_3_TAILSCALE_IP>
        ↓  ↑
   Ablay (Node 4)
-  100.123.175.41
+  <NODE_4_TAILSCALE_IP>
 ```
 
 **Replication chain:** Matt → Ella → Migol → Ablay → Matt
@@ -28,10 +28,10 @@ A 4-node **Circular Master-Master MySQL replication** setup using **Tailscale VP
 
 | Node  | Member | Tailscale IP    | server-id | auto_increment_offset |
 |-------|--------|-----------------|-----------|----------------------|
-| Node 1 | Matt  | 100.65.253.91   | 1         | 1                    |
-| Node 2 | Ella  | 100.113.126.37  | 2         | 2                    |
-| Node 3 | Migol | 100.87.253.15   | 3         | 3                    |
-| Node 4 | Ablay | 100.123.175.41  | 4         | 4                    |
+| Node 1 | Matt  | <NODE_1_TAILSCALE_IP>   | 1         | 1                    |
+| Node 2 | Ella  | <NODE_2_TAILSCALE_IP>  | 2         | 2                    |
+| Node 3 | Migol | <NODE_3_TAILSCALE_IP>   | 3         | 3                    |
+| Node 4 | Ablay | <NODE_4_TAILSCALE_IP>  | 4         | 4                    |
 
 ---
 
@@ -98,7 +98,7 @@ sudo ufw enable
 ```sql
 sudo mysql
 
-CREATE USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY 'repl_pass';
+CREATE USER 'repl_user'@'%' IDENTIFIED WITH mysql_native_password BY '<REPL_PASSWORD>';
 GRANT REPLICATION SLAVE ON *.* TO 'repl_user'@'%';
 FLUSH PRIVILEGES;
 ```
@@ -119,7 +119,7 @@ STOP REPLICA;
 CHANGE REPLICATION SOURCE TO
   SOURCE_HOST='<previous_node_tailscale_ip>',
   SOURCE_USER='repl_user',
-  SOURCE_PASSWORD='repl_pass',
+  SOURCE_PASSWORD='<REPL_PASSWORD>',
   SOURCE_LOG_FILE='mysql-bin.XXXXXX',
   SOURCE_LOG_POS=XXX;
 START REPLICA;
@@ -187,9 +187,13 @@ UNION SELECT 'Orders',    COUNT(*) FROM tbl_order;
 https://drive.google.com/drive/folders/1mrPkLaZL8GSNgXpjEpwOxOnDAOnlBpHt
 
 ## Team
-| Name | Role |
+| Node | Members |
 |---|---|
-| Matthew Malto - Project Lead | Raphael Tizon |  Node 1 |
-| Ella Lumawag | Kimberly Isip |Node 2 |
-| Lorenzo Discutido | Derick Herrera | Node 3 |
-| John Carlo Ablay | Michael Gregorio | Node 4 |
+| Node 1 | Matthew Malto (Project Lead), Raphael Tizon |
+| Node 2 | Ella Lumawag, Kimberly Isip |
+| Node 3 | Lorenzo Discutido, Derick Herrera |
+| Node 4 | John Carlo Ablay, Michael Gregorio |
+
+## License
+
+MIT � see [LICENSE](LICENSE).
